@@ -33,6 +33,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 .notice{font-size:13px;color:#7b677e;margin-top:15px}footer{color:#c1c0cf;font-size:12px;text-align:center;padding:10px 0 30px}
 [hidden]{display:none!important}
 @media(max-width:700px){.hero{padding-top:25px}.books{gap:7px;margin:22px auto}.book-pick{padding:12px 4px 10px;border-radius:12px;gap:9px}.cover{width:76px;height:125px;border-width:2px;box-shadow:-4px 4px 0 #f5ddb5,-8px 6px 0 #4a3452,-9px 13px 22px #0006}.cover:before{inset:7px}.cover strong{font-size:15px}.crown{font-size:23px}.task-label{font-size:11px}.task-sub{font-size:10px;max-width:95px}.task-cta{font-size:10px}.workspace-body{padding:13px}.workspace-head{padding:14px}.workspace-head h2{font-size:16px}#geomFrame{height:73vh;min-height:650px}}
+
+.b2-area{max-width:920px;margin:24px auto;padding:22px;background:#fefaf2;border:1px solid #ddc7a4;border-radius:16px;color:#382b42}.b2-area h3{margin:0 0 7px;color:#442b55}.b2-area p{font-size:13px;color:#746778}
+.b2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}.b2-field label{font-weight:700;font-size:13px}.b2-field input,.b2-field textarea,.b2-field select{font:14px Arial,sans-serif;padding:10px;border:1px solid #cbb9d5;border-radius:9px;background:white;color:#332441;min-width:0}.b2-field textarea{min-height:75px}.b2-wide{grid-column:1/-1}.b2-main-btn{margin-top:13px;background:#58366e;border:0;border-radius:9px;padding:11px 18px;color:white;font-weight:700;cursor:pointer}.b2-main-btn:disabled{opacity:.5;cursor:not-allowed}#b2Status[data-state=error]{color:#b32644}#b2Status[data-state=ok]{color:#278049}
+.b2-results{max-width:920px;margin:20px auto}.b2-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.b2-work{background:white;border:1px solid #e2d3be;border-radius:13px;padding:15px;min-width:0}.b2-work h4{margin:0 0 5px;color:#493059}.b2-work p{color:#64576b;font-size:13px;overflow-wrap:anywhere}.b2-work small{font-size:12px;color:#74697b}.b2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.b2-actions button{border:1px solid #c5a7ce;border-radius:8px;padding:8px;background:#f6edfa;cursor:pointer}.b2-actions .danger{background:#fff1f4;color:#a71944;border-color:#e0aab8}.b2-blank{padding:20px;text-align:center;border:1px dashed #d4bd9d;border-radius:10px}
+#b2Preview{width:min(95vw,1000px);max-height:90vh;border:0;border-radius:12px;padding:0}#b2Preview::backdrop{background:#121322bb}.b2-preview-top{display:flex;justify-content:space-between;padding:12px;background:#29213e;color:white}#b2PreviewFrame{display:block;width:100%;height:75vh;border:0;background:white}
+@media(max-width:650px){.b2-grid,.b2-list{grid-template-columns:1fr}.b2-area{padding:14px}}
 </style>
 </head>
 <body>
@@ -104,6 +110,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
       <p><b>לפני שמתחילים, כדאי לחשוב:</b> מה התלמידים אמורים לגלות? איזו פעולה הם יבצעו? מה ישתנה או איזה משוב יתקבל בעקבות הפעולה?</p>
       <p class="notice">העלאת פעילות HTML או קישור תיפתח כאן לאחר חיבור מערכת ההגשות הנפרדת של ספר 2. אין צורך להירשם או לשריין נושא מראש.</p>
     </div>
+
+<div class="b2-area"><h3>מפרסמים את הפעילות</h3><p>אין שריון נושאים. כל מורה יכול להעלות פעילות HTML או קישור, ולעדכן את ההגשה שלו בהמשך. קובץ עד 18MB.</p>
+<form id="b2Form"><div class="b2-grid">
+<div class="b2-field"><label for="b2Teacher">שם המורה *</label><input id="b2Teacher" minlength="2" maxlength="100" required placeholder="שם פרטי ומשפחה"></div>
+<div class="b2-field"><label for="b2Title">שם הפעילות *</label><input id="b2Title" minlength="3" maxlength="140" required placeholder="שם הפעילות שיצרתם"></div>
+<div class="b2-field"><label for="b2Topic">תחום מתמטי</label><select id="b2Topic"><option>פונקציות</option><option>פרבולה</option><option>טכניקה אלגברית</option><option>נוסחאות כפל מקוצר</option><option>טרינום</option><option>הפרש ריבועים</option><option>הסתברות</option><option>טרינום מורחב</option><option>גיאומטריה</option><option>נושא אחר</option></select></div>
+<div class="b2-field"><label for="b2Kind">סוג ההגשה</label><select id="b2Kind"><option value="file">קובץ HTML</option><option value="link">קישור לפעילות</option></select></div>
+<div class="b2-field b2-wide"><label for="b2Description">מה התלמידים עושים בפעילות?</label><textarea id="b2Description" maxlength="700" placeholder="משפט או שניים על מה שהתלמידים חוקרים"></textarea></div>
+<div class="b2-field b2-wide" id="b2FileWrap"><label for="b2File">קובץ HTML *</label><input id="b2File" type="file" accept=".html,.htm,text/html"></div>
+<div class="b2-field b2-wide" id="b2LinkWrap" hidden><label for="b2Link">קישור לפעילות *</label><input id="b2Link" type="url" placeholder="https://..."></div>
+</div><button class="b2-main-btn" id="b2Submit" type="submit" disabled>פרסום הפעילות</button><p id="b2Status" role="status">מתחבר למערכת ההגשות של ספר 2…</p></form></div>
+<div class="b2-results"><h3>הפעילויות המשותפות · <span id="b2Count">0</span></h3><div id="b2Works" class="b2-list"><p class="b2-blank">כאן יוצגו הפעילויות שפורסמו.</p></div></div>
+<dialog id="b2Preview"><div class="b2-preview-top"><strong id="b2PreviewTitle">פעילות</strong><button type="button" id="b2PreviewClose">סגירה ✕</button></div><iframe title="תצוגת הפעילות" id="b2PreviewFrame" sandbox="allow-scripts allow-forms"></iframe></dialog>
+
    </section>
    <section id="task3" hidden>
     <div class="pending"><div class="symbol">✦</div><h3>משימת הסיכום</h3><p>מתנסים עם תלמידים בממלכת הפונקציה או ממלכת הטכניקה, ומגישים עבודה מסכמת כתובה עם שער, תיעוד, ניתוח פדגוגי ורפלקציה.</p><div class="highlights"><span>שער מסודר</span><span>תיעוד השיעור</span><span>ניתוח ורפלקציה</span></div><div class="report-structure" style="margin:14px auto;max-width:680px;text-align:right;border:1px solid #e5d6c2;background:#fffaf0;padding:16px 20px;border-radius:12px"><strong>מבנה מומלץ לעבודת הסיכום</strong><p class="notice">על העבודה לכלול: שער (שם, בית ספר ותאריך), רקע ומטרות, תכנון בחירת הממלכה, תיאור ההתנסות, דוגמה פדגוגית ללא פרטים מזהים, ניתוח דרכי החשיבה של התלמידים ורפלקציה. אפשר להגיש PDF או Word לאחר פתיחת מערכת ההגשה של ספר 3.</p><button id="downloadReportTemplate" type="button" class="gold-btn" style="margin:12px 0">הורדת תבנית עבודה עם שער</button></div></div>
@@ -167,4 +187,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
  show(new URLSearchParams(location.search).get('task')||'1',false);
 })();
 </script>
+<script type="module" src="./book2-submissions.js"></script>
 </body></html>
