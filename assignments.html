@@ -39,6 +39,31 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 .b2-results{max-width:920px;margin:20px auto}.b2-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.b2-work{background:white;border:1px solid #e2d3be;border-radius:13px;padding:15px;min-width:0}.b2-work h4{margin:0 0 5px;color:#493059}.b2-work p{color:#64576b;font-size:13px;overflow-wrap:anywhere}.b2-work small{font-size:12px;color:#74697b}.b2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.b2-actions button{border:1px solid #c5a7ce;border-radius:8px;padding:8px;background:#f6edfa;cursor:pointer}.b2-actions .danger{background:#fff1f4;color:#a71944;border-color:#e0aab8}.b2-blank{padding:20px;text-align:center;border:1px dashed #d4bd9d;border-radius:10px}
 #b2Preview{width:min(95vw,1000px);max-height:90vh;border:0;border-radius:12px;padding:0}#b2Preview::backdrop{background:#121322bb}.b2-preview-top{display:flex;justify-content:space-between;padding:12px;background:#29213e;color:white}#b2PreviewFrame{display:block;width:100%;height:75vh;border:0;background:white}
 @media(max-width:650px){.b2-grid,.b2-list{grid-template-columns:1fr}.b2-area{padding:14px}}
+/* The second-book inspiration catalogue: expandable ideas, never topic reservations */
+.ideas-intro{max-width:840px;margin:auto 0 18px;font-size:15px;line-height:1.8;color:#393248}
+.idea-emphasis{border:1px solid #d4bb81;background:#fff4d9;color:#4b385a;padding:13px 17px;border-radius:13px;margin:15px 0 23px;line-height:1.7;font-weight:700}
+.inspiration-head{font-size:21px;margin:24px 0 7px;color:#3c2a52}
+.inspiration-help{color:#756b7d;font-size:13px;margin:0 0 18px}
+.inspiration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.idea-card{border:1px solid #e7d6b5;border-radius:15px;overflow:hidden;background:#fffdf8;box-shadow:0 5px 15px #4731530a}
+.idea-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px;min-height:79px}
+.idea-card summary::-webkit-details-marker{display:none}
+.idea-card summary:focus-visible{outline:3px solid #c4a572;outline-offset:-3px}
+.idea-card .idea-icon{font-size:23px;width:38px;height:38px;display:grid;place-items:center;background:#f4e9f9;border-radius:11px}
+.idea-card .idea-title{font-size:15px;font-weight:800;display:block;line-height:1.35;color:#322345}
+.idea-card .idea-tag{font-size:11px;color:#746780;display:block;margin-top:4px}
+.idea-card .idea-arrow{margin-right:auto;color:#9a799e;font-size:18px}
+.idea-card[open] .idea-arrow{transform:rotate(-90deg)}
+.idea-card .idea-content{border-top:1px solid #e9dfcf;padding:12px 15px 15px;color:#554b5e;font-size:13px;line-height:1.7}
+.idea-card .idea-content b{color:#50335e}
+.idea-card .idea-content p{margin:5px 0 12px}
+.idea-card .idea-content p:last-child{margin-bottom:0}
+.idea-bottom{max-width:850px;margin:22px auto 5px;border:1px dashed #cdb89b;border-radius:15px;padding:18px;background:#fffaf0}
+.idea-bottom h3{margin:0 0 7px;color:#49345a;font-size:18px}
+.idea-bottom p{margin:6px 0;font-size:14px;color:#5b5262}
+.idea-bottom .notice{margin-bottom:0}
+@media(max-width:850px){.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inspiration-grid{grid-template-columns:1fr}.idea-card summary{min-height:62px}.ideas-intro{font-size:14px}}
 </style>
 </head>
 <body>
@@ -141,34 +166,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
  function buildReportTemplate(){
   const items=[['רקע ומטרות','נושא השיעור, שכבת גיל ומטרה פדגוגית'],['תכנון הפעילות','ממלכת הפונקציה או ממלכת הטכניקה, הסיבה לבחירה וההכנה'],['מהלך ההתנסות','מה התרחש בשיעור ומה עשו התלמידים'],['עדויות וניתוח פדגוגי','דוגמאות מתוך הלמידה ללא פרטים מזהים של תלמידים'],['רפלקציה והמשך','מה עבד, מה הייתם משנים ומה למדתם'],['נספחים','קישורים ותוצרים ללא מידע מזהה - אם יש']];
   const parts=items.map(([title,help])=>'<section class="part"><h2>'+escapeReport(title)+'</h2><p class="hint">'+escapeReport(help)+'</p><div class="fill" contenteditable="true" aria-label="הקלידו כאן"></div></section>').join('');
-  const html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תבנית עבודה מסכמת</title><style>body{font:17px/1.7 Arial,sans-serif;max-width:800px;margin:auto;padding:25px;color:#292431}.cover{height:85vh;border:2px solid #b6936e;display:grid;align-content:center;text-align:center;gap:10px}.cover h1{font-size:38px;color:#50335d}span[contenteditable],.fill{border-bottom:1px dashed #aaa;min-width:90px;padding:6px}.fill{min-height:100px;border:1px dashed #ddd}.part{margin:38px 0}.part h2{color:#50335d}.hint{color:#777}.print{padding:10px 14px}@media print{.print{display:none}.cover{height:248mm}.fill{border:0}}
-/* The second-book inspiration catalogue: expandable ideas, never topic reservations */
-.ideas-intro{max-width:840px;margin:auto 0 18px;font-size:15px;line-height:1.8;color:#393248}
-.idea-emphasis{border:1px solid #d4bb81;background:#fff4d9;color:#4b385a;padding:13px 17px;border-radius:13px;margin:15px 0 23px;line-height:1.7;font-weight:700}
-.inspiration-head{font-size:21px;margin:24px 0 7px;color:#3c2a52}
-.inspiration-help{color:#756b7d;font-size:13px;margin:0 0 18px}
-.inspiration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.idea-card{border:1px solid #e7d6b5;border-radius:15px;overflow:hidden;background:#fffdf8;box-shadow:0 5px 15px #4731530a}
-.idea-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px;min-height:79px}
-.idea-card summary::-webkit-details-marker{display:none}
-.idea-card summary:focus-visible{outline:3px solid #c4a572;outline-offset:-3px}
-.idea-card .idea-icon{font-size:23px;width:38px;height:38px;display:grid;place-items:center;background:#f4e9f9;border-radius:11px}
-.idea-card .idea-title{font-size:15px;font-weight:800;display:block;line-height:1.35;color:#322345}
-.idea-card .idea-tag{font-size:11px;color:#746780;display:block;margin-top:4px}
-.idea-card .idea-arrow{margin-right:auto;color:#9a799e;font-size:18px}
-.idea-card[open] .idea-arrow{transform:rotate(-90deg)}
-.idea-card .idea-content{border-top:1px solid #e9dfcf;padding:12px 15px 15px;color:#554b5e;font-size:13px;line-height:1.7}
-.idea-card .idea-content b{color:#50335e}
-.idea-card .idea-content p{margin:5px 0 12px}
-.idea-card .idea-content p:last-child{margin-bottom:0}
-.idea-bottom{max-width:850px;margin:22px auto 5px;border:1px dashed #cdb89b;border-radius:15px;padding:18px;background:#fffaf0}
-.idea-bottom h3{margin:0 0 7px;color:#49345a;font-size:18px}
-.idea-bottom p{margin:6px 0;font-size:14px;color:#5b5262}
-.idea-bottom .notice{margin-bottom:0}
-@media(max-width:850px){.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.inspiration-grid{grid-template-columns:1fr}.idea-card summary{min-height:62px}.ideas-intro{font-size:14px}}
-
-</style></head><body><button class="print" onclick="print()">הדפסה / שמירה כ־PDF</button><div class="cover"><h1>משימת סיכום</h1><h2>התנסות בממלכת הפונקציה או ממלכת הטכניקה</h2><p>שם המגיש/ה: <span contenteditable="true">______________</span></p><p>בית הספר: <span contenteditable="true">______________</span></p><p>שכבת גיל: <span contenteditable="true">______________</span></p><p>תאריך הגשה: <span contenteditable="true">______________</span></p></div>'+parts+'</body></html>';
+  const html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תבנית עבודה מסכמת</title><style>body{font:17px/1.7 Arial,sans-serif;max-width:800px;margin:auto;padding:25px;color:#292431}.cover{height:85vh;border:2px solid #b6936e;display:grid;align-content:center;text-align:center;gap:10px}.cover h1{font-size:38px;color:#50335d}span[contenteditable],.fill{border-bottom:1px dashed #aaa;min-width:90px;padding:6px}.fill{min-height:100px;border:1px dashed #ddd}.part{margin:38px 0}.part h2{color:#50335d}.hint{color:#777}.print{padding:10px 14px}@media print{.print{display:none}.cover{height:248mm}.fill{border:0}}</style></head><body><button class="print" onclick="print()">הדפסה / שמירה כ־PDF</button><div class="cover"><h1>משימת סיכום</h1><h2>התנסות בממלכת הפונקציה או ממלכת הטכניקה</h2><p>שם המגיש/ה: <span contenteditable="true">______________</span></p><p>בית הספר: <span contenteditable="true">______________</span></p><p>שכבת גיל: <span contenteditable="true">______________</span></p><p>תאריך הגשה: <span contenteditable="true">______________</span></p></div>'+parts+'</body></html>';
   const blob=new Blob([html],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='תבנית_עבודת_סיכום.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)
  }
  const d=document.getElementById('downloadReportTemplate');if(d)d.addEventListener('click',buildReportTemplate);
