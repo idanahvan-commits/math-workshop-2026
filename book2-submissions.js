@@ -14,6 +14,20 @@ function note(msg,type=""){const el=$("b2Status");el.textContent=msg;el.dataset.
 function buttons(){const btn=$("b2Submit");btn.disabled=!ready||busy;btn.textContent=busy?"מעלה פעילות…":own?"עדכון הפעילות שלי":"פרסום הפעילות";}
 function toggleKind(){const link=$("b2Kind").value==="link";$("b2FileWrap").hidden=link;$("b2LinkWrap").hidden=!link;}
 $("b2Kind").addEventListener("change",toggleKind);toggleKind();
+
+function setFileLabel(filename,state=""){
+ const box=$("b2FileName");
+ if(!box)return;
+ box.dataset.state=state;
+ box.textContent=filename?(state==="uploaded"?"✓ קובץ שהוגש: ":state==="chosen"?"✓ נבחר קובץ: ":"קובץ בהגשה: ")+filename:"טרם נבחר קובץ";
+}
+$("b2PickFile").addEventListener("click",()=>$("b2File").click());
+$("b2File").addEventListener("change",()=>{
+ const file=$("b2File").files[0];
+ if(file)setFileLabel(file.name,"chosen");
+ else setFileLabel(own?.kind==="file"?own.filename:"",own?.kind==="file"?"uploaded":"");
+});
+
 const doc=()=>fire.doc(db,COLL,PREFIX+uid);
 const part=(id,p)=>fire.doc(db,COLL,id,"files",p);
 const urlCheck=s=>{const u=new URL(s);if(!["https:","http:"].includes(u.protocol))throw Error("כתובת הקישור חייבת להתחיל ב־https://");return u.href};
@@ -24,6 +38,7 @@ function fillOwn(r){
  $("b2Teacher").value=r?.teacher||savedName();$("b2Title").value=r?.title||"";
  $("b2Description").value=r?.description||"";$("b2Topic").value=r?.topic||"פונקציות";
  $("b2Kind").value=r?.kind==="link"?"link":"file";$("b2Link").value=r?.url||"";toggleKind();
+ setFileLabel(r?.kind==="file"?r.filename:"",r?.kind==="file"?"uploaded":"");
 }
 function render(){
  const host=$("b2Works");host.replaceChildren();
@@ -88,7 +103,7 @@ async function removeWork(r){
  if(!ready||busy||r.uid!==uid||!confirm("למחוק את ההגשה שלך?"))return;
  busy=true;buttons();
  try{
-  await removeParts(r);await fire.deleteDoc(doc());note("ההגשה נמחקה","ok");own=null;buttons();
+  await removeParts(r);await fire.deleteDoc(doc());note("ההגשה נמחקה","ok");own=null;setFileLabel("","");buttons();
  }catch(e){note("מחיקה נכשלה: "+e.message,"error");}
  finally{busy=false;buttons();}
 }
@@ -122,7 +137,7 @@ $("b2Form").addEventListener("submit",async e=>{
   }
   await fire.setDoc(doc(),payload);
   if(original?.kind==="file"&&original.version&&original.parts)await removeParts(original).catch(err=>console.warn("Old content cleanup",err));
-  $("b2File").value="";note("✓ הפעילות פורסמה! כל המורים יכולים לצפות בה.","ok");
+  $("b2File").value="";setFileLabel(kind==="file"?payload.filename:"",kind==="file"?"uploaded":"");note("✓ הפעילות פורסמה! כל המורים יכולים לצפות בה.","ok");
  }catch(error){note("ההגשה נכשלה: "+(error.code==="permission-denied"?"יש לפרסם הרשאות Firestore לפרויקט ספר 2.":error.message),"error");}
  finally{busy=false;buttons();}
 });
